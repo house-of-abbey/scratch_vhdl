@@ -318,24 +318,9 @@ proc remove_my_buttons {} {
 # Restore the synthesis tool state to where it required for a clean start
 #
 proc reset {} {
-  # DELETE ONCE ALL LAPTOPS UPDATED
-  # Use this code to amend the Vivado project file after the retime.vhdl file was moved to a new directory.
-  global scratch_vhdl_src
-  if {[llength [get_files -quiet "$scratch_vhdl_src/design/demos/src/retime.vhdl"]] > 0} {
-    update_files \
-      -from_files "$scratch_vhdl_src/design/Zybo_Z7_10/src/retime.vhdl" \
-      -to_files   "$scratch_vhdl_src/design/demos/src/retime.vhdl" \
-      -filesets [get_filesets *]
-    puts "Note: Revised directory structure now updated."
-  } elseif {[llength [get_files -quiet "$scratch_vhdl_src/design/Zybo_Z7_10/src/retime.vhdl"]] > 0} {
-    puts "Note: Revised directory structure already updated, revert 'proc reset'."
-  } else {
-    puts "Error: in ScratchVHDL Project source - please check manually."
-  }
-  # DELETE ONCE ALL LAPTOPS UPDATED
-
   set_property top zybo_scratch [current_fileset]
   reset_run synth_1
+  puts "Note: Synthesis products reset."
 }
 
 # Refresh the toolbar buttons

@@ -59,6 +59,10 @@ call %VIVADO_INSTALL%\vivado.bat ^
 
 rem Clean up junk
 del /Q /F vivado_pid*.str hs_err_pid*.dmp hs_err_pid*.log
+echo.
+echo Note: Project directory reset.
+echo.
+pause
 exit /b 0
 
 :error
