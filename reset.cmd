@@ -50,7 +50,7 @@ winget upgrade ^
   Microsoft.VisualStudioCode
 
 call %VIVADO_INSTALL%\vivado.bat ^
-  -mode gui ^
+  -mode batch ^
   -tempDir %TEMP% ^
   -nojournal ^
   -nolog ^
