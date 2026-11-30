@@ -35,28 +35,28 @@ begin
               elsif buttons(3) = '1' then
                 state <= 0;
               end if;
-              when 2 =>
-                leds <= "1100";
-                if buttons(0) = '1' then
-                  state <= 3;
-                elsif buttons(3) = '1' then
-                  state <= 1;
-                end if;
-                when 3 =>
-                  leds <= "1110";
-                  if buttons(0) = '1' then
-                    state <= 4;
-                  elsif buttons(3) = '1' then
-                    state <= 2;
-                  end if;
 
-                when 4 =>
-                  leds <= "1111";
-                  if buttons(3) = '1' then
-                    state <= 3;
-                  end if;
+            when 2 =>
+              leds <= "1100";
+              if buttons(0) = '1' then
+                state <= 3;
+              elsif buttons(3) = '1' then
+                state <= 1;
+              end if;
 
+            when 3 =>
+              leds <= "1110";
+              if buttons(0) = '1' then
+                state <= 4;
+              elsif buttons(3) = '1' then
+                state <= 2;
+              end if;
 
+            when 4 =>
+              leds <= "1111";
+              if buttons(3) = '1' then
+                state <= 3;
+              end if;
 
           end case;
         end if;
