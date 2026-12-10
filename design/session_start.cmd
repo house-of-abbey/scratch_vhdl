@@ -20,10 +20,16 @@ echo Laptop Startup Script, Run Vivado, ModeSim and VS Code.
 echo =======================================================
 echo.
 
-echo Launching Vivado...
-start /min "" run_vivado.cmd
+echo Launching Pupil Crib
+start explorer "%USERPROFILE%\Documents\Pupil Crib.pdf"
 
-timeout /t 60 /nobreak
+timeout /t 10 /nobreak
+echo ---------------------------------------------------
+
+echo Launching VS Code...
+start /min "" run_vscode.cmd
+
+timeout /t 10 /nobreak
 echo ---------------------------------------------------
 
 echo Launching ModelSim...
@@ -32,8 +38,8 @@ start /min "" run_sim.cmd
 timeout /t 20 /nobreak
 echo ---------------------------------------------------
 
-echo Launching VS Code...
-start /min "" run_vscode.cmd
+echo Launching Vivado...
+start /min "" run_vivado.cmd 
 
 echo.
 echo =======================================================
