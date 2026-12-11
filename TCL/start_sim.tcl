@@ -145,4 +145,7 @@ set PrefSource(OpenOnFinish) 0
 cd $compile_dir/ModelSim/projects/button_leds
 # 'sim_start_hook' gets run twice when this is called here. Otherwise once. Don't know why.
 vsim -t ns work.test_interactive
+if {[lsearch [layout names] "STEM"] >= 0} {
+  layout load STEM
+}
 controls
