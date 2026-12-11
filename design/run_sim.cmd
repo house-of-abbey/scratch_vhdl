@@ -134,6 +134,28 @@ if %errorlevel% equ 0 (
 rem reg query "%REG_KEY%" /v "%REG_VAL%"
 rem pause
 
+set "NEW_DATA=NoDesign Simulate Coverage STEM"
+
+set "REG_VAL=LayoutV5"
+
+reg query "%REG_KEY%" /v "%REG_VAL%" >nul 2>&1
+if %errorlevel% equ 0 (
+    reg delete "%REG_KEY%" /v "%REG_VAL%" /f
+    if %errorlevel% equ 0 (
+        echo Successfully deleted %REG_KEY%\%REG_VAL%.
+    ) else (
+        echo Failed to delete registry value.
+    )
+)
+reg add "%REG_KEY%" /v "%REG_VAL%" /t REG_SZ /d "%NEW_DATA%" /f
+if %errorlevel% equ 0 (
+    echo Successfully added %REG_KEY%\%REG_VAL%.
+) else (
+    echo Failed to add registry value.
+)
+rem reg query "%REG_KEY%" /v "%REG_VAL%"
+rem pause
+
 %MODELSIMBIN%\vsim -do "source {../TCL/start_sim.tcl}"
 rem This file can be reported as in use by another process when it is not, so just clean it up.
 del /f %COMPILEDIR%\ModelSim\projects\button_leds\vsim.wlf transcript >nul 2>&1
