@@ -147,8 +147,9 @@ cd $compile_dir/ModelSim/projects/button_leds
 vsim -t ns work.test_interactive
 if {[lsearch [layout names] "STEM"] >= 0} {
   layout load STEM
+  echo "NOTE - Using STEM layout."
 } else {
   layout save STEM
-  echo "STEM layout created, now restart ModelSim."
+  echo "WARNING - STEM layout created, now restart ModelSim."
 }
 controls
