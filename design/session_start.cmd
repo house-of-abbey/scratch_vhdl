@@ -20,10 +20,15 @@ echo Laptop Startup Script, Run Vivado, ModeSim and VS Code.
 echo =======================================================
 echo.
 
-echo Launching Pupil Crib
-start explorer "%USERPROFILE%\Documents\Pupil Crib.pdf"
 
-timeout /t 10 /nobreak
+if exist "%USERPROFILE%\Documents\Pupil Crib.pdf" (
+  echo Launching Pupil Crib
+  start explorer "%USERPROFILE%\Documents\Pupil Crib.pdf"
+  timeout /t 10 /nobreak
+) else (
+  echo Pupil Crib Missing
+)
+
 echo ---------------------------------------------------
 
 echo Launching VS Code...
